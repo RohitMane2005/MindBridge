@@ -1,0 +1,74 @@
+# ══════════════════════════════════════
+# MindBridge Marathi — Application Config
+# ══════════════════════════════════════
+
+spring:
+  application:
+    name: mindbridge-marathi
+
+  # ── Database ──
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/mindbridge}
+    username: ${DATABASE_USER:mindbridge}
+    password: ${DATABASE_PASSWORD:mindbridge_dev}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 300000
+      connection-timeout: 20000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+
+  # ── Redis ──
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 5000
+
+  # ── Jackson ──
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+# ── Server ──
+server:
+  port: 8080
+
+# ── WhatsApp Config ──
+whatsapp:
+  access-token: ${WHATSAPP_ACCESS_TOKEN:}
+  phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+  verify-token: ${WHATSAPP_VERIFY_TOKEN:mindbridge_verify_2024}
+  app-secret: ${WHATSAPP_APP_SECRET:}
+  api-base-url: https://graph.facebook.com/v21.0
+
+# ── AI Service ──
+ai-service:
+  base-url: ${AI_SERVICE_URL:http://localhost:8001}
+  timeout-seconds: 30
+  retry-max-attempts: 2
+
+# ── Session Config ──
+session:
+  context-window-size: 10
+  timeout-minutes: 30
+
+# ── Logging ──
+logging:
+  level:
+    com.mindbridge: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
